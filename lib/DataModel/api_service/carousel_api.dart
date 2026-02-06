@@ -1,0 +1,14 @@
+import 'dart:convert';
+import 'package:http/http.dart' as http;
+
+class CarouselApiService{
+  Future<Map<String, dynamic>> fetchJsonData(String url) async{
+    final response = await http.get(Uri.parse(url));
+    if(response.statusCode == 200){
+      return jsonDecode(response.body) as Map<String, dynamic>;
+    }
+    else{
+      throw Exception("Data Fetch Failed");
+    }
+  }
+}
