@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:cred_carousel/screens/Carousel_Screen.dart';
+import 'package:cred_carousel/view/screens/carousel_screen.dart';
 
 void main() {
   runApp(const MyApp());
