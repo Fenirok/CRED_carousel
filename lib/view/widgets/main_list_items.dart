@@ -18,7 +18,7 @@ class MainListItems extends StatelessWidget {
         return Align(
           heightFactor: 0.3,
           alignment: Alignment.topCenter,
-          child: CarouselCard(item: items[index]),
+          child: CardItems(item: items[index]),
         );
       },
     );

@@ -31,7 +31,7 @@ class CardItems extends StatelessWidget {
             CardLogo(url: item.logoUrl),
             const SizedBox(width: 10),
             CardTitleSection(item: item),
-            CardCTASection(item: item),
+            CardButtonSection(item: item),
           ],
         ),
       ),

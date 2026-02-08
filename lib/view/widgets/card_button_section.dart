@@ -34,7 +34,7 @@ class CardButtonSection extends StatelessWidget {
           const SizedBox(height: 4),
           SizedBox(
             height: 20,
-            child: CardFooter(item: item),
+            child: AnimatedFooterText(item: item),
           ),
         ],
       ),
