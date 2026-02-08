@@ -30,6 +30,8 @@ environment:
 dependencies:
   http:
   provider:
+  google_fonts:
+  animated_text_kit:
   flutter:
     sdk: flutter
 

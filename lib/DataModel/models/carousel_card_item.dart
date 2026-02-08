@@ -3,6 +3,7 @@ import 'flipper_config_model.dart';
 
 class CarouselCardItem {
   final String title;
+
   final String subTitle;
   final String paymentAmount;
   final String? paymentTag;
@@ -14,6 +15,7 @@ class CarouselCardItem {
 
   CarouselCardItem({
     required this.title,
+
     required this.subTitle,
     required this.paymentAmount,
     required this.logoUrl,

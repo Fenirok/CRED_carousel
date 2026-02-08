@@ -3,6 +3,7 @@ import 'card_animation_model.dart';
 
 class CarouselSection {
   final String title;
+  final String billsCount;
   final bool autoScrollEnabled;
   final String orientation;
   final CardsAnimationModel animationConfig;
@@ -10,6 +11,7 @@ class CarouselSection {
 
   CarouselSection({
     required this.title,
+    required this.billsCount,
     required this.autoScrollEnabled,
     required this.orientation,
     required this.animationConfig,
@@ -22,6 +24,7 @@ class CarouselSection {
 
     return CarouselSection(
       title: body['title'] ?? '',
+      billsCount: body['bills_count'] ?? '',
       autoScrollEnabled: body['auto_scroll_enabled'] ?? false,
       orientation: body['orientation'] ?? 'vertical',
       animationConfig:
