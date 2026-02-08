@@ -1,8 +1,8 @@
+import 'package:cred_carousel/view/widgets/card_button_section.dart';
+import 'package:cred_carousel/view/widgets/card_titles_section.dart';
 import 'package:flutter/material.dart';
-import '../../DataModel/models/carousel_card_item.dart';
 import 'card_logo.dart';
-import 'card_title_section.dart';
-import 'card_cta_section.dart';
+import 'package:cred_carousel/DataModel/models/carousel_card_item.dart';
 
 class CardItems extends StatelessWidget {
   final CarouselCardItem item;

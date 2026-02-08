@@ -1,6 +1,7 @@
+import 'package:cred_carousel/view/widgets/animated_footer_text.dart';
 import 'package:flutter/material.dart';
-import '../../DataModel/models/carousel_card_item.dart';
-import 'card_footer.dart';
+import 'package:cred_carousel/DataModel/models/carousel_card_item.dart';
+
 
 class CardButtonSection extends StatelessWidget {
   final CarouselCardItem item;
