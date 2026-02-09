@@ -1,3 +1,9 @@
+/*
+
+* THIS CODE IS JUST THE PROTOTYPE OF FINAL CAROUSEL SCREEN
+
+ */
+
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:cred_carousel/DataModel/models/carousel_card_item.dart';

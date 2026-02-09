@@ -1,3 +1,10 @@
+/*
+
+* THIS CODE IS JUST THE FIRST LOOK OF THE CARDS
+
+ */
+
+
 import 'package:animated_text_kit/animated_text_kit.dart';
 import 'package:cred_carousel/DataModel/models/carousel_card_item.dart';
 import 'package:cred_carousel/view/widgets/card_items.dart';
