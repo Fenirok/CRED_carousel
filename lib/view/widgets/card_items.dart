@@ -22,7 +22,7 @@ class CardItems extends StatelessWidget {
           boxShadow: [
             BoxShadow(
               color: Colors.black.withAlpha(90),
-              blurRadius: 10,
+              blurRadius: 5,
             ),
           ],
         ),
