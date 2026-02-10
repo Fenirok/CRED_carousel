@@ -12,7 +12,7 @@ class CarouselProvider extends ChangeNotifier {
   String? error;
   CarouselSection? section;
 
-  Future<void> loadSection() async {
+  Future<void> loadSection({required bool useMock1, required bool useMock2}) async {
     isLoading = true;
     error = null;
     notifyListeners();

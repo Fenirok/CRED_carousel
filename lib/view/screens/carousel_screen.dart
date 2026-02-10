@@ -1,70 +1,16 @@
-import 'package:cred_carousel/view/widgets/main_animation_layer.dart';
-import 'package:flutter/material.dart';
-import 'package:provider/provider.dart';
+import 'package:flutter_test/flutter_test.dart';
 import 'package:cred_carousel/viewmodel/provider/carousel_provider.dart';
 
+void main() {
+  test('loadSection sets section and stops loading', () async {
+    final provider = CarouselProvider();
 
-class CarouselScreen extends StatefulWidget {
-  const CarouselScreen({super.key});
+    expect(provider.isLoading, false);
 
-  @override
-  State<CarouselScreen> createState() => _CarouselScreenState();
-}
+    await provider.loadSection(useMock1: true, useMock2: false);
 
-class _CarouselScreenState extends State<CarouselScreen> {
-  @override
-  void initState() {
-    super.initState();
-    Future.microtask(() {
-      context.read<CarouselProvider>().loadSection();
-    });
-  }
-  @override
-  Widget build(BuildContext context) {
-    return Scaffold(
-      backgroundColor: Colors.white,
-      appBar: AppBar(
-        title: const Text('Carousel'),
-        centerTitle: true,
-        elevation: 0,
-        backgroundColor: Colors.white,
-      ),
-      body: SafeArea(
-        child: Consumer<CarouselProvider>(
-          builder: (context, provider, _) {
-            if (provider.isLoading) {
-              return const Center(child: CircularProgressIndicator());
-            }
-
-            final section = provider.section;
-            if (section == null) {
-              return const Center(child: Text('Error'));
-            }
-
-            return Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 20),
-              child: Column(
-                children: [
-                  Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                    children: [
-                      Text(
-                        '${section.title} (${section.billsCount})',
-                        style: const TextStyle(fontWeight: FontWeight.bold),
-                      ),
-                      const Text('view all >', style: TextStyle(color: Colors.grey)),
-                    ],
-                  ),
-                  const SizedBox(height: 20),
-                  Expanded(
-                    child: MainAnimatedStackLayer(items: section.items),
-                  ),
-                ],
-              ),
-            );
-          },
-        ),
-      ),
-    );
-  }
+    expect(provider.isLoading, false);
+    expect(provider.section, isNotNull);
+    expect(provider.section!.items.isNotEmpty, true);
+  });
 }
