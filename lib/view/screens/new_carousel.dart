@@ -8,7 +8,7 @@
 import 'package:animated_text_kit/animated_text_kit.dart';
 import 'package:cred_carousel/DataModel/models/carousel_card_item.dart';
 import 'package:cred_carousel/view/widgets/card_items.dart';
-import 'package:cred_carousel/view/widgets/main_list_items.dart';
+// import 'package:cred_carousel/view/widgets/main_list_items.dart';
 import 'package:cred_carousel/viewmodel/provider/carousel_provider.dart';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';

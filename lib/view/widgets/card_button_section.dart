@@ -10,15 +10,17 @@ class CardButtonSection extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final w = MediaQuery.of(context).size.width;
+    final h = MediaQuery.of(context).size.height;
     return Expanded(
       child: Column(
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
           Container(
-            height: 50,
-            width: 115,
+            height: h * 0.0625,
+            width: w * 0.32,
             decoration: BoxDecoration(
-              borderRadius: BorderRadius.circular(6),
+              borderRadius: BorderRadius.circular(w * 0.016),
               color: Colors.black,
             ),
             child: Center(
@@ -31,9 +33,9 @@ class CardButtonSection extends StatelessWidget {
               ),
             ),
           ),
-          const SizedBox(height: 4),
+          SizedBox(height: h * 0.005),
           SizedBox(
-            height: 20,
+            height:  h * 0.025,
             child: AnimatedFooterText(item: item),
           ),
         ],

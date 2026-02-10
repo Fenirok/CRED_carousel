@@ -11,25 +11,29 @@ class CardItems extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final w = MediaQuery.of(context).size.width;
+    final h = MediaQuery.of(context).size.height;
+
     return Card(
-      margin: const EdgeInsets.symmetric(horizontal: 5, vertical: 10),
+      margin: EdgeInsets.symmetric(horizontal: w * 0.014,
+        vertical: h * 0.0125,),
       child: Container(
-        height: 90,
-        padding: const EdgeInsets.symmetric(horizontal: 10),
+        height: h * 0.1125,
+        padding: EdgeInsets.symmetric(horizontal:  w * 0.028),
         decoration: BoxDecoration(
-          borderRadius: BorderRadius.circular(10),
+          borderRadius: BorderRadius.circular(w * 0.028),
           color: Colors.white,
           boxShadow: [
             BoxShadow(
               color: Colors.black.withAlpha(90),
-              blurRadius: 5,
+              blurRadius: w * 0.014,
             ),
           ],
         ),
         child: Row(
           children: [
             CardLogo(url: item.logoUrl),
-            const SizedBox(width: 10),
+            SizedBox(width:  w * 0.028),
             CardTitleSection(item: item),
             CardButtonSection(item: item),
           ],

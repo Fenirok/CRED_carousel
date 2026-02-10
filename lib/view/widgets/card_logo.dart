@@ -7,15 +7,16 @@ class CardLogo extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final w = MediaQuery.of(context).size.width;
     return Container(
-      height: 45,
-      width: 45,
+      height:  w * 0.125,
+      width:  w * 0.125,
       decoration: BoxDecoration(
         shape: BoxShape.circle,
-        border: Border.all(color: Colors.grey.shade300, width: 1.5),
+        border: Border.all(color: Colors.grey.shade300, width:  w * 0.0042),
       ),
       child: Center(
-        child: Image.network(url, height: 26, width: 26),
+        child: Image.network(url, height: w * 0.072, width: w * 0.072),
       ),
     );
   }

@@ -8,6 +8,8 @@ class CardTitleSection extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final w = MediaQuery.of(context).size.width;
+
     return Expanded(
       child: Column(
         mainAxisAlignment: MainAxisAlignment.center,
@@ -15,15 +17,15 @@ class CardTitleSection extends StatelessWidget {
         children: [
           Text(
             item.title,
-            style: const TextStyle(
-              fontSize: 14.5,
+            style: TextStyle(
+              fontSize: w * 0.035,
               fontWeight: FontWeight.w900,
             ),
           ),
           Text(
             item.subTitle,
-            style: const TextStyle(
-              fontSize: 12,
+            style: TextStyle(
+              fontSize: w * 0.033,
               fontWeight: FontWeight.w700,
               color: Colors.grey,
             ),
