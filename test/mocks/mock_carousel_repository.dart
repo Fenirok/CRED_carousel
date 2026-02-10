@@ -4,7 +4,7 @@ import 'package:cred_carousel/DataModel/repository/carousel_repository.dart';
 import '../mocks/mock_api_service.dart';
 
 class MockCarouselRepository extends CarouselDataRepository {
-  final CarouselSection sectionToReturn;
+  final CarouselSection? sectionToReturn;
   final bool shouldThrow;
 
   MockCarouselRepository({
@@ -19,6 +19,6 @@ class MockCarouselRepository extends CarouselDataRepository {
     if (shouldThrow) {
       throw Exception("Failed to load section");
     }
-    return sectionToReturn;
+    return sectionToReturn!;
   }
 }

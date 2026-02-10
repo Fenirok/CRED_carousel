@@ -3,60 +3,56 @@ import 'package:cred_carousel/viewmodel/provider/carousel_provider.dart';
 import 'package:cred_carousel/DataModel/models/carousel_section.dart';
 import 'package:cred_carousel/DataModel/models/card_animation_model.dart';
 
-import '../test/mocks/mock_carousel_repository.dart';
+import 'mocks/mock_carousel_repository.dart';
 
 void main() {
-  test('loadSection sets section and stops loading', () async {
-    // fake section data
-    final fakeSection = CarouselSection(
-      title: 'Test Section',
-      billsCount: '2',
-      autoScrollEnabled: false,
-      orientation: 'vertical',
-      animationConfig: CardsAnimationModel.fromJson({}),
-      items: [],
-    );
+  group('CarouselProvider', () {
+    test('loadSection sets section and stops loading', () async {
+      // Arrange: fake section
+      final fakeSection = CarouselSection(
+        title: 'Test Section',
+        billsCount: '2',
+        autoScrollEnabled: false,
+        orientation: 'vertical',
+        animationConfig: CardsAnimationModel.fromJson({}),
+        items: [],
+      );
 
-    // fake repository
-    final repository = MockCarouselRepository(
-      sectionToReturn: fakeSection,
-    );
+      // Arrange: fake repository
+      final repository = MockCarouselRepository(
+        sectionToReturn: fakeSection,
+      );
 
-    final provider = CarouselProvider(repository);
+      final provider = CarouselProvider(repository);
 
-    // before loading
-    expect(provider.isLoading, false);
-    expect(provider.section, null);
+      // Initial state
+      expect(provider.isLoading, false);
+      expect(provider.section, isNull);
+      expect(provider.error, isNull);
 
-    // load data
-    await provider.loadSection(useMock1: true, useMock2: false);
+      // Act
+      await provider.loadSection();
 
-    // after loading
-    expect(provider.isLoading, false);
-    expect(provider.section, isNotNull);
-    expect(provider.section!.title, 'Test Section');
-  });
+      // Assert
+      expect(provider.isLoading, false);
+      expect(provider.section, isNotNull);
+      expect(provider.section!.title, 'Test Section');
+      expect(provider.error, isNull);
+    });
 
-  test('loadSection sets error when repository fails', () async {
-    final fakeSection = CarouselSection(
-      title: '',
-      billsCount: '',
-      autoScrollEnabled: false,
-      orientation: '',
-      animationConfig: CardsAnimationModel.fromJson({}),
-      items: [],
-    );
+    test('loadSection sets error when repository throws', () async {
+      final repository = MockCarouselRepository(
+        shouldThrow: true, sectionToReturn: null,
+      );
 
-    final repository = MockCarouselRepository(
-      sectionToReturn: fakeSection,
-      shouldThrow: true,
-    );
+      final provider = CarouselProvider(repository);
 
-    final provider = CarouselProvider(repository);
+      await provider.loadSection();
 
-    await provider.loadSection(useMock1: true, useMock2: false);
+      expect(provider.isLoading, false);
+      expect(provider.section, isNull);
+      expect(provider.error, isNotNull);
+    });
 
-    expect(provider.isLoading, false);
-    expect(provider.error, isNotNull);
   });
 }
